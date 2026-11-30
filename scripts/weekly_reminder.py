@@ -99,6 +99,9 @@ def classify(items: list[dict[str, Any]], today: date) -> dict[str, list[dict[st
             ongoing.append(item)
         elif status in MONITORING_STATUSES:
             monitoring.append(item)
+        elif stype == "fixed_date" and next_event and status in {"upcoming", "open"}:
+            # 期間外の確定日から現在の受付状況は判断できないため、週報の対象外とする。
+            continue
         else:
             unclassified.append(item)
 
